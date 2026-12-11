@@ -116,5 +116,5 @@ let loading=false;async function getDash(path){const key=$('access').value.trim(
 function decorate(){for(const b of main.querySelectorAll('button')){const t=b.textContent.trim();if(['قبول','موافقة'].includes(t))b.classList.add('accept');if(t==='رفض')b.classList.add('reject');if(['تم التنفيذ يدوياً','تسجيل تعديل منفذ','تم النشر'].includes(t))b.classList.add('execute')}const list=$('dList');if(list&&!list.querySelector('[data-archive]')){const cards=[...list.children].filter(x=>x.classList.contains('metric'));if(cards.length){const archive=document.createElement('details');archive.dataset.archive='1';el('summary','أرشيف القرارات المرفوضة والمكتملة',archive);for(const c of cards){const status=c.querySelector('p')?.textContent||'';if(/مرفوض|تمت المراجعة/.test(status))archive.append(c)}if(archive.children.length>1)list.append(archive)}}}new MutationObserver(decorate).observe(main,{childList:true,subtree:true});decorate();tab('dashboard');refreshDash();
 })();
 </script><script src="./cover-studio.js"></script>
-<script src="./publish-studio.js?update=20261211"></script>
+<script src="./publish-studio.js?update=20261211-marketing"></script>
 </html>
